@@ -180,7 +180,7 @@
        - filter: Bounds Check
          apply at iterations: 0,1
          identifier:
-           name: Ch_8-10_ClearSkyStdCheck
+           name: Ch8To10ClearSkyStdCheck
            logging: true
            diagnostic flag: true
            diagnostic flag new: true
@@ -556,7 +556,7 @@
        - filter: Domain Check
          apply at iterations: 0,1
          identifier:
-           name: Ch_13_ClearSkyStdCheck
+           name: Ch13ClearSkyStdCheck
            logging: true
            diagnostic flag: true
            diagnostic flag new: true
