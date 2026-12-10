@@ -335,7 +335,7 @@
          identifier:
            name: VarAssignSurfaceParam
          assignments:
-         - name: DeriveData/surfaceParam
+         - name: DerivedData/surfaceParam
            type: int
            function:
              name: IntObsFunction/Conditional
