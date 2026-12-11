@@ -252,7 +252,7 @@
          maxvalue: 549.99999
          action:
            #name: reduce obs space
-           name: reject 
+           name: reject
 
        # --------------------------------------------------------------------------
        # Step 10: Gaussian Thinning
@@ -727,7 +727,7 @@
        #          threshold = 3 is the default factor
        # -----------------------------------------------------------------------------------------------------------------------------------------------------
        # Step 20: Gross error check based on ObsErrorBoundIR/obserr_bound_max
-       #          If we don't need to save diagnastic variables in the future, we can use this singe step 20 to replae the following steps 20a-20d. Right now, 
+       #          If we don't need to save diagnastic variables in the future, we can use this singe step 20 to replae the following steps 20a-20d. Right now,
        #          step 20 is commented out and could be turned on for for future operational purpose.
        # ------------------------------------------------------------------------------------------------------------------------------------------------------
        #- filter: Background Check
