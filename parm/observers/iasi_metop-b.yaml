@@ -708,7 +708,7 @@
        - filter: Perform Action
          apply at iterations: 1
          identifier:
-           name: ObsErrorInflationSurfJacobianRadA
+           name: ObsErrorInflationSurfJacobianRadB
            logging: true
            diagnostic flag: true
            diagnostic flag new: true
