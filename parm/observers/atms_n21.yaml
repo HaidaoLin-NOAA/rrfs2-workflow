@@ -950,7 +950,7 @@
        #        obserr_dtempf: [0.500, 2.000, 1.000, 2.000, 4.500]
 
        # ------------------------------------------------------------------------------------------------------------
-       # Step 22a : Variable assignemnt: Save obsErrorFactorSurfJacobian0 into DerivedData for the first outer loop
+       # Step 22a : Variable assignment: Save obsErrorFactorSurfJacobian0 into DerivedData for the first outer loop
        # ------------------------------------------------------------------------------------------------------------
        - filter: Variable Assignment
          apply at iterations: 0
