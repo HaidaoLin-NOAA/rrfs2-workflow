@@ -788,45 +788,47 @@
          action:
            name: reject
 
-       # ----------------------------------
+       # -----------------------------------------------------------------------------------------------------------------------
        # Step 24: Gross Error Check
-       # ----------------------------------
-       # Step 24a: Gross Error Check
-       # ----------------------------------
-       - filter: Background Check
-         apply at iterations: 0,1
-         identifier:
-           name: GrossErrorCheck
-           logging: true
-           diagnostic flag: true
-           diagnostic flag new: true
-         filter variables:
-         - name: brightnessTemperature
-           channels: *abi_g18_channels
-         function absolute threshold:
-         - name: ObsFunction/ObsErrorBoundIR
-           channels: *abi_g18_channels
-           options:
-             sensor: abi_g18
-             channels: *abi_g18_channels
-             obserr_bound_latitude:
-               name: ObsFunction/ObsErrorFactorLatRad
-               options:
-                 #latitude_parameters: [0.0, 0.0, 0.0, 0.0]
-                 latitude_parameters: [25.0, 0.5, 0.04, 1.0]
-             obserr_bound_transmittop:
-               name: ObsFunction/ObsErrorFactorTransmitTopRad
-               channels: *abi_g18_channels
-               options:
-                 channels: *abi_g18_channels
-             threshold : 3
-             obserr_bound_max: *abi_g18_obserr_bound_max
-             error parameter vector: *abi_g18_error0
-         action:
-           name: reject
+       # -----------------------------------------------------------------------------------------------------------------------
+       # Step 24: Gross Error Check (one step, without outputting diagnostic variables)
+       #          If we don't need to output gross error check diagnostic varaibles (i.e., for future operational application),  
+       #          We can turn on Step 24, and turn of steps 24a-24d.
+       # -----------------------------------------------------------------------------------------------------------------------
+       #- filter: Background Check
+       #  apply at iterations: 0,1
+       #  identifier:
+       #    name: GrossErrorCheck
+       #    logging: true
+       #    diagnostic flag: true
+       #    diagnostic flag new: true
+       #  filter variables:
+       #  - name: brightnessTemperature
+       #    channels: *abi_g18_channels
+       #  function absolute threshold:
+       #  - name: ObsFunction/ObsErrorBoundIR
+       #    channels: *abi_g18_channels
+       #    options:
+       #      sensor: abi_g18
+       #      channels: *abi_g18_channels
+       #      obserr_bound_latitude:
+       #        name: ObsFunction/ObsErrorFactorLatRad
+       #        options:
+       #          #latitude_parameters: [0.0, 0.0, 0.0, 0.0]
+       #          latitude_parameters: [25.0, 0.5, 0.04, 1.0]
+       #      obserr_bound_transmittop:
+       #        name: ObsFunction/ObsErrorFactorTransmitTopRad
+       #        channels: *abi_g18_channels
+       #        options:
+       #          channels: *abi_g18_channels
+       #      threshold : 3
+       #      obserr_bound_max: *abi_g18_obserr_bound_max
+       #      error parameter vector: *abi_g18_error0
+       #  action:
+       #    name: reject
 
        # -----------------------------------------------------------------------------------------
-       # Step 24b: Save ObsErrorBoundIR into DerivedData (for testing/bebug/verfication purpose)
+       # Step 24a: Save ObsErrorBoundIR into DerivedData (for testing/bebug/verfication purpose)
        #           for the first outer loop
        # ------------------------------------------------------------------------------------------
        - filter: Variable Assignment
@@ -834,7 +836,7 @@
          identifier:
            name: VarAssignErrorBoundIR0
          assignments:
-         - name: DerivedData/ObsErrorBoundIR0
+         - name: DerivedData/obsErrorBoundIR0
            channels: *abi_g18_channels
            type: float
            function:
@@ -856,7 +858,7 @@
                error parameter vector: *abi_g18_error0
 
        # -----------------------------------------------------------------------------------------
-       # Step 24c: Save ObsErrorBoundIR into DerivedData (for testing/bebug/verfication purpose)
+       # Step 24b: Save ObsErrorBoundIR into DerivedData (for testing/bebug/verfication purpose)
        #           for the second outer loop
        # ------------------------------------------------------------------------------------------
        - filter: Variable Assignment
@@ -864,7 +866,7 @@
          identifier:
            name: VarAssignErrorBoundIR1
          assignments:
-         - name: DerivedData/ObsErrorBoundIR1
+         - name: DerivedData/obsErrorBoundIR1
            channels: *abi_g18_channels
            type: float
            function:
@@ -884,6 +886,44 @@
                threshold : 3
                obserr_bound_max: *abi_g18_obserr_bound_max
                error parameter vector: *abi_g18_error0
+
+       # ---------------------------------------------------------
+       # Step 24c: Gross Error Check for the first outerloop
+       # ---------------------------------------------------------
+       - filter: Background Check
+         apply at iterations: 0
+         identifier:
+           name: GrossErrorCheckA
+           logging: true
+           diagnostic flag: true
+           diagnostic flag new: true
+         filter variables:
+         - name: brightnessTemperature
+           channels: *abi_g18_channels
+         function absolute threshold:
+         - name: DerivedData/obsErrorBoundIR0
+           channels: *abi_g18_channels
+         action:
+           name: reject
+
+       # ---------------------------------------------------------
+       # Step 24d: Gross Error Check for the second outerloop
+       # ---------------------------------------------------------
+       - filter: Background Check
+         apply at iterations: 0
+         identifier:
+           name: GrossErrorCheckB
+           logging: true
+           diagnostic flag: true
+           diagnostic flag new: true
+         filter variables:
+         - name: brightnessTemperature
+           channels: *abi_g18_channels
+         function absolute threshold:
+         - name: DerivedData/obsErrorBoundIR1
+           channels: *abi_g18_channels
+         action:
+           name: reject
 
        # -------------------------------
        # Step 25: Useflag Check
