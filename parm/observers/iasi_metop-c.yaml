@@ -12,13 +12,13 @@
            engine:
              type: H5File
              obsfile: data/obs/ioda_mtiasi_metop-c.nc
-             #obsfile: data/obs/ioda_iasidb_metop-b.nc
+             #obsfile: data/obs/ioda_iasidb_metop-c.nc
              missing file action: "warn"
          obsdataout:
            empty obs space action: "@emptyObsSpaceAction@"
            engine:
              type: H5File
-             obsfile: jdiag_mtiasi-metop-b.nc
+             obsfile: jdiag_mtiasi-metop-c.nc
          io pool:
            max pool size: 1
          observed variables: [spectralRadiance]
