@@ -792,7 +792,7 @@
        # Step 24: Gross Error Check
        # -----------------------------------------------------------------------------------------------------------------------
        # Step 24: Gross Error Check (one step, without outputting diagnostic variables)
-       #          If we don't need to output gross error check diagnostic varaibles (i.e., for future operational application),  
+       #          If we don't need to output gross error check diagnostic varaibles (i.e., for future operational application),
        #          We can turn on Step 24, and turn of steps 24a-24d.
        # -----------------------------------------------------------------------------------------------------------------------
        #- filter: Background Check
