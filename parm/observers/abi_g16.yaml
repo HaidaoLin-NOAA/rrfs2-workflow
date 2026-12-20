@@ -910,7 +910,7 @@
        # Step 24d: Gross Error Check for the second outerloop
        # ---------------------------------------------------------
        - filter: Background Check
-         apply at iterations: 0
+         apply at iterations: 1
          identifier:
            name: GrossErrorCheckB
            logging: true
