@@ -237,8 +237,8 @@
            name: reduce obs space
 
        # ------------------------------------------------------------------------------------------------------------
-       # Step 9: Observation Range Sanity Check: remove (reduce obs space) outside of range (50, 500)
-       #         note: Sometimes,these observations may be removed already by JEDI under the "missing values" categary
+       # Step 9: Observation Range Sanity Check: reject observations outside of range (50, 500)
+       #         Note: Sometimes,these observations may be removed already by JEDI under the "missing values" categary
        # --------------------------------------------------------------------------------------------------------------
        - filter: Bounds Check
          apply at iterations: 0,1
